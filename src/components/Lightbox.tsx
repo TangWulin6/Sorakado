@@ -57,7 +57,7 @@ export function Lightbox({ items, index, onClose, onChange }: LightboxProps) {
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
-          className="fixed inset-0 z-[70] flex flex-col bg-ao-950/97"
+          className="fixed inset-0 z-[70] flex flex-col bg-ao-950"
           onClick={onClose}
         >
           {/* 顶部：计数与关闭 */}

@@ -67,19 +67,6 @@ export function About() {
                 ))}
               </dl>
 
-              <div className="mt-7">
-                <p className="text-xs tracking-widest text-ao-500">喜欢的东西</p>
-                <ul className="mt-2.5 flex flex-wrap gap-2">
-                  {profile.hobbies.map((hobby) => (
-                    <li
-                      key={hobby}
-                      className="rounded-full bg-ao-50 px-3 py-1 text-xs text-ao-800 ring-1 ring-ao-200/80"
-                    >
-                      {hobby}
-                    </li>
-                  ))}
-                </ul>
-              </div>
             </div>
           </Reveal>
 
@@ -93,6 +80,19 @@ export function About() {
                 {profile.intro.map((paragraph, i) => (
                   <p key={i}>{paragraph}</p>
                 ))}
+              </div>
+              <div className="mt-7">
+                <p className="text-xs tracking-widest text-ao-500">喜欢的东西</p>
+                <ul className="mt-2.5 flex flex-wrap gap-2">
+                  {profile.hobbies.map((hobby) => (
+                    <li
+                      key={hobby}
+                      className="rounded-full bg-ao-50 px-3 py-1 text-xs text-ao-800 ring-1 ring-ao-200/80"
+                    >
+                      {hobby}
+                    </li>
+                  ))}
+                </ul>
               </div>
             </div>
           </Reveal>
