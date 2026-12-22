@@ -11,15 +11,12 @@
 
 | 文件 | 名称 | 作者 | 来源 |
 | --- | --- | --- | --- |
-| `ao-01.jpg` | REFLECTION BLUE 角色立绘 | 官方 | [Key官网](https://key.visualarts.gr.jp/summer_rb/character.html#ao) |
 | `ao-02.jpg` | 水手服立绘 | Izumi Tsubasu（泉つばす） | [files.yande.re](https://files.yande.re/image/89b9b9b86cbe594af2f73fe3bdfa0721/yande.re%20716825.png) |
 | `ao-03.jpg` | 白色礼服立绘 | 官方 | [X（原 Twitter）](https://twitter.com/samapoke_ex/status/1965611192262754604) |
 | `ao-04.jpg` | 浮在水面 | Izumi Tsubasu（泉つばす） | [b2b.mile-stone.jp](https://b2b.mile-stone.jp/ja/products/00000346655) |
 | `ao-05.jpg` | 撑伞的苍 | Izumi Tsubasu（泉つばす） | [X（原 Twitter）](https://x.com/SUUMO428/status/2126678520831369567) |
 | `ao-07.jpg` | Summer Pockets 主视觉 | 官方 | [Key 官网](https://key.visualarts.gr.jp/summer/common/image/main_bg2.jpg) |
 | `ao-08.jpg` | REFLECTION BLUE 主视觉 | 官方 | [Key 官网](https://key.visualarts.gr.jp/summer_rb/common/image/sprb_main_img.jpg) |
-| `ao-09.jpg` | 海边乒乓球 | 官方 | [safebooru.org](https://safebooru.org/images/4619/93ee64a0e87c9cd107fd6a984097314a1b5e65d2.jpg) |
-| `ao-17.jpg` | Q 版头像 | mochisuke (Key) | [Key 官网](https://key.visualarts.gr.jp/archives/7450) |
 | `ao-18.jpg` | 短篇小说《空门苍》封面 | humuyun | [Key 官网](http://key.visualarts.gr.jp/summer/bib/bookshelf/ss_ao/item/xhtml/p-cover.xhtml) |
 
 ## 字体
