@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+@theme {
+  /* ---------- 字体 ---------- */
+  /* 拉丁字母/数字用 Zen Maru Gothic（自托管，不依赖 Google Fonts），中文回退到系统字体 */
+  --font-sans: "Zen Maru Gothic", "PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system,
+    "Segoe UI", sans-serif;
+  /* 标题/引用用霞鹜文楷（自托管，按需加载） */
+  --font-display: "LXGW WenKai", "Zen Maru Gothic", "PingFang SC", "Hiragino Sans GB",
+    "Microsoft YaHei", "Noto Sans SC", sans-serif;
+
+  /* ---------- 品牌色：苍（蓝） ---------- */
+  --color-ao-50: #f4f8fd;
+  --color-ao-100: #e6effb;
+  --color-ao-200: #cbdff6;
+  --color-ao-300: #a5c5ee;
+  --color-ao-400: #7ba8e4;
+  --color-ao-500: #5a8bd8;
+  --color-ao-600: #4471c1;
+  --color-ao-700: #38599d;
+  --color-ao-800: #2e4a7e;
+  --color-ao-900: #1b2a4a;
+  --color-ao-950: #0b1836;
+
+  /* ---------- 辅助色 ---------- */
+  /* 发色：淡紫蓝 */
+  --color-lilac-100: #ececfc;
+  --color-lilac-200: #dcdcf4;
+  --color-lilac-300: #c9cbef;
+  --color-lilac-400: #a9abe0;
+  /* 瞳色：玫红 */
+  --color-sakura-50: #fdf1f4;
+  --color-sakura-100: #fbe0e7;
+  --color-sakura-300: #f29cb0;
+  --color-sakura-400: #ec7d97;
+  --color-sakura-500: #e85a78;
+  --color-sakura-600: #d13f61;
+  /* 夏天的叶子与提灯 */
+  --color-leaf-200: #dceea8;
+  --color-leaf-300: #c8e08a;
+  --color-sun-200: #ffe2a8;
+  --color-sun-300: #ffcc7a;
+
+  /* ---------- 圆角与阴影 ---------- */
+  --shadow-soft: 0 10px 40px -12px rgba(27, 42, 74, 0.12);
+  --shadow-card: 0 18px 50px -18px rgba(27, 42, 74, 0.18);
+  --shadow-glow: 0 0 60px -10px rgba(123, 168, 228, 0.55);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ao-50);
+    color: var(--color-ao-900);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--color-lilac-300);
+    color: var(--color-ao-950);
+  }
+
+  /* 锚点跳转时给固定导航栏留出位置 */
+  section[id] {
+    scroll-margin-top: 5.5rem;
+  }
+}
+
+/* ---------- 常用工具类 ---------- */
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* 毛玻璃 */
+.glass {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+}
+
+.glass-dark {
+  background: rgba(11, 24, 54, 0.55);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* 渐变文字 */
+.text-gradient {
+  background: linear-gradient(120deg, #4471c1 0%, #7ba8e4 45%, #ec7d97 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* 竖排文字（日式装饰） */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  letter-spacing: 0.3em;
+}
+
+/* 卡片 */
+.card {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(203, 223, 246, 0.75);
+  border-radius: 1.5rem;
+  box-shadow: var(--shadow-soft);
+}
+
+/* 背景光斑 */
+.bg-blob {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+/* 动画 */
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
+  }
+}
+
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--tw-opacity, 0.7);
+  }
+  85% {
+    opacity: var(--tw-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 40px), -110px, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-float {
+  animation: floatSlow 6s ease-in-out infinite;
+}
+
+.animate-drift {
+  animation: drift var(--drift-duration, 14s) linear infinite;
+  animation-delay: var(--drift-delay, 0s);
+}
+
+/* 尊重「减少动态效果」的系统偏好 */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-float,
+  .animate-drift {
+    animation: none !important;
+  }
+}
+
+/* 细滚动条 */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #eef4fb;
+}
+::-webkit-scrollbar-thumb {
+  background: #b9cdea;
+  border-radius: 9999px;
+  border: 2px solid #eef4fb;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8fb2e2;
+}
