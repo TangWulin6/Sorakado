@@ -53,11 +53,26 @@ npm run dev        # 打开 http://localhost:3000
 
 ## 部署到 Vercel
 
-推荐用 GitHub：改动只要 `git push`，Vercel 会自动重新部署。
+站点通过 GitHub 仓库部署到 Vercel：改动只要 `git push`，Vercel 会自动重新部署。
 
-1. 在 GitHub 新建一个仓库（公开或私有都行），把这个文件夹推上去。
-2. 登录 [vercel.com](https://vercel.com) → **Add New → Project** → 选择刚才的仓库 → **Deploy**（Framework 会自动识别为 Next.js，不用改任何设置）。
-3. 部署完成后，在 Vercel 项目的 **Settings → Environment Variables** 添加：
+### 双推（一次 push 更新两个仓库）
+
+本地 `origin` 配了两个推送地址，`git push` 会同时更新：
+
+- `TangWulin6/Sorakado` —— 源码仓库
+- `TangWulin6/sorakado_vercel` —— Vercel 部署仓库
+
+用 `git remote -v` 可以看到 origin 有两条 `(push)` 地址。换电脑后这样重新配置：
+
+```bash
+git remote set-url --add --push origin git@github.com:TangWulin6/Sorakado.git
+git remote set-url --add --push origin git@github.com:TangWulin6/sorakado_vercel.git
+```
+
+### Vercel 设置
+
+1. 登录 [vercel.com](https://vercel.com) → **Add New → Project** → 选择 `sorakado_vercel` → **Deploy**（Framework 会自动识别为 Next.js，不用改任何设置）。
+2. 部署完成后，在 Vercel 项目的 **Settings → Environment Variables** 添加：
    `NEXT_PUBLIC_SITE_URL` = `https://你的正式域名`，然后 **Redeploy**。这一步是让分享链接和预览图指向你的真实地址。
 
 提示：`*.vercel.app` 域名在中国大陆访问可能不稳定，以后可以绑定自己的域名。
